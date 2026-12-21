@@ -3,14 +3,15 @@
   if(!root) return;
   const q=(p)=>root.querySelector(p), all=(p)=>[...root.querySelectorAll(p)];
   const flat=q('[data-flat]'), three=q('[data-three]'), flatButton=q('[data-diagram]'), threeButton=q('[data-load3d]'), tools=q('[data-three-tools]'), status=q('[data-lab-status]'), slider=q('[data-explode]');
-  let selected='frame', viewer=null, pending=false;
-  function select(id){
+  let selected='frame', viewer=null, pending=false, explicitlySelected=false;
+  function select(id, explicit=true){
     if(!id || !q('[data-description="'+id+'"]'))return;
     selected=id;
+    if(explicit)explicitlySelected=true;
     all('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===id)));
     all('[data-description]').forEach(p=>p.hidden=p.dataset.description!==id);
     all('[data-ink]').forEach(g=>g.classList.toggle('is-selected',g.dataset.ink===id));
-    viewer?.select(id);
+    if(explicitlySelected)viewer?.select(id);
   }
   function mode(enable, hint){
     flat.hidden=enable;three.hidden=!enable;tools.hidden=!enable;
@@ -32,7 +33,7 @@
         viewer?.dispose();viewer=null;slider.value='0';
         mode(false,'3D 显示已中断，仍可使用图解模式。');
       });
-      viewer.select(selected);mode(true);
+      if(explicitlySelected)viewer.select(selected);mode(true);
     }catch(error){
       three.replaceChildren();
       mode(false,'当前浏览器未能打开 3D，图解和中文说明仍可使用。');
@@ -41,5 +42,5 @@
   slider.addEventListener('input',()=>viewer?.explode(Number(slider.value)/100));
   all('[data-rotate]').forEach(b=>b.addEventListener('click',()=>viewer?.rotate(Number(b.dataset.rotate))));
   q('[data-reset]').addEventListener('click',()=>{slider.value='0';viewer?.reset();});
-  select(selected);
+  select(selected,false);
 })();

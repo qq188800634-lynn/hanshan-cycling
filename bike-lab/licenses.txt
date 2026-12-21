@@ -1,6 +1,6 @@
 CycleClear (model and geometry helpers) — https://github.com/bdeeps/cycleclear
 Upstream commit: 7531a799b89c8542fe9c4404f50bcb9ee426084d
-Adapted viewer, added brake and derailleur teaching geometry. Chinese explanations and 2D drawing are original.
+Adapted viewer and bicycle geometry; added drop bar cockpit, new wheels, drivetrain, road saddle, brake and derailleur teaching geometry. Chinese explanations and 2D drawing are original.
 
 MIT License
 

@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "kind": "race",
+    "status": "confirmed",
+    "title": "第十七届环松江自行车骑游·徒步大会",
+    "location": "上海松江 · 云间粮仓文创园",
+    "date": "2027-01-01T08:00+08:00",
+    "endDate": "2027-01-01T18:00+08:00",
+    "registrationDeadline": "2026-12-28T23:39+08:00",
+    "category": "公路骑游 70 / 130 公里",
+    "source": "https://www.wildto.com/event/11771.html"
+  },
+  {
+    "kind": "race",
+    "status": "confirmed",
+    "title": "太湖9号公路 2027 环太湖骑游嘉年华",
+    "location": "浙江湖州长兴 · 龙之梦驿站",
+    "date": "2027-03-27",
+    "endDate": "2027-03-28T18:30+08:00",
+    "registrationDeadline": "2027-03-11T00:00+08:00",
+    "category": "公路骑游",
+    "notes": "3 月 27–28 日，设多个骑游组别，里程和出发时间以赛事规程为准。",
+    "source": "https://wildto.com/event/11781.html"
+  }
+]
